@@ -79,6 +79,7 @@ def test_create_post(session, data):
     assert response.status_code == 201
     logger.info(f"Status Code: {response.status_code}")
     assert response.json()["title"] == data["title"]
+
 # TC005-update existing post(1)
 def test_update_post(session):
     data = {"title": "updated", "body": "updated body", "userId": 1}
@@ -96,7 +97,14 @@ def test_update_post_25(session):
     assert response.json()["body"] == data["body"]
 # TC007-delete post
 def test_delete_post(session):
-    response = delete_post(session, 1)
+    response = delete_post(session, 2)
+    assert response.status_code == 200
+    logger.info(f"Status Code: {response.status_code}")
+
+#TC007-delete multiple posts
+@pytest.mark.parametrize("post_id", [1, 5, 10])
+def test_delete_multiple_posts(session, post_id):
+    response = delete_post(session, post_id)
     assert response.status_code == 200
     logger.info(f"Status Code: {response.status_code}")
 # TC008-getting a non-existent post
